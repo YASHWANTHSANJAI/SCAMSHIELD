@@ -1,4 +1,19 @@
+# Python
 venv/
-.env
 __pycache__/
+*.pyc
+
+# Secrets
+.env
+
+# Generated locally
 model/*.joblib
+
+# Personal data (settings, history, feedback) - never upload
+user_data/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
