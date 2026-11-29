@@ -8,8 +8,13 @@ rapidfuzz>=3.0
 
 # Desktop app
 customtkinter>=5.2
+pillow>=10.0
 
-# Voice
+# Voice: listening (offline)
 faster-whisper>=1.0
 sounddevice>=0.4
+
+# Voice: speaking (natural Indian voices online, Windows voice offline)
+edge-tts>=6.1
+pygame>=2.5
 pyttsx3>=2.90

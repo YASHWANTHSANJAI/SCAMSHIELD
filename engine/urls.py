@@ -28,6 +28,17 @@ TRUSTED = _DATA["trusted"]                      # {"sbi.co.in": "SBI", ...}
 BRANDS = {k.lower(): v for k, v in _DATA["brands"].items()}  # {"sbi": "sbi.co.in", ...}
 SHORTENERS = set(_DATA["shorteners"])
 RISKY_TLDS = set(_DATA["risky_tlds"])
+
+
+class Reason(str):
+    """An English reason that also carries a code, so the app can show it
+    in any language: Reason("text", "url_brand", brand="SBI")."""
+
+    def __new__(cls, text, code, **params):
+        obj = str.__new__(cls, text)
+        obj.code = code
+        obj.params = params
+        return obj
 SCAM_WORDS = _DATA["scam_words"]
 
 URL_RE = re.compile(
@@ -73,7 +84,7 @@ def check_url(url: str):
     lower = url.lower()
 
     if IP_RE.match(lower):
-        return 50, [f"The link {url} uses numbers instead of a website name. Real companies never do this."]
+        return 50, [Reason(f"The link {url} uses numbers instead of a website name. Real companies never do this.", "url_ip")]
 
     ext = _extract(lower)
     registered = f"{ext.domain}.{ext.suffix}"
@@ -81,7 +92,7 @@ def check_url(url: str):
 
     owner = _is_trusted(registered, full_host)
     if owner:
-        return -15, [f"The link goes to the official {owner} website."]
+        return -15, [Reason(f"The link goes to the official {owner} website.", "url_official", owner=owner)]
 
     points = 10  # unknown website: small caution by default
     reasons = []
@@ -111,28 +122,29 @@ def check_url(url: str):
                 break
     if brand_hit:
         points += 45
-        reasons.append(
-            f"The link pretends to be {brand_hit[0].upper()}, but the real website is {brand_hit[1]}."
-        )
+        reasons.append(Reason(
+            f"The link pretends to be {brand_hit[0].upper()}, but the real website is {brand_hit[1]}.",
+            "url_brand", brand=brand_hit[0].upper(), official=brand_hit[1]))
 
     # 3. Pretends to be government
     if "gov" in host_words or "govt" in host_words or "gov" in ext.domain:
         points += 40
-        reasons.append("The link pretends to be a government website. Real ones end in .gov.in.")
+        reasons.append(Reason("The link pretends to be a government website. Real ones end in .gov.in.", "url_gov"))
 
     # 4. Scam words in the address
     found = [w for w in SCAM_WORDS if w in joined]
     if found:
         points += 20
-        reasons.append(f"The website name contains words like '{found[0]}', which scam sites use to look official.")
+        reasons.append(Reason(f"The website name contains words like '{found[0]}', which scam sites use to look official.",
+                              "url_words", word=found[0]))
 
     if registered in SHORTENERS:
         points += 30
-        reasons.append("The link is shortened, which hides where it really goes.")
+        reasons.append(Reason("The link is shortened, which hides where it really goes.", "url_short"))
 
     if ext.suffix.split(".")[-1] in RISKY_TLDS:
         points += 20
-        reasons.append(f"The link ends in '.{ext.suffix}', which scammers often use.")
+        reasons.append(Reason(f"The link ends in '.{ext.suffix}', which scammers often use.", "url_tld", tld=ext.suffix))
 
     if full_host.count("-") >= 2:
         points += 10

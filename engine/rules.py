@@ -12,6 +12,8 @@ Covers English, Hinglish (Hindi in English letters) and Tanglish
 
 import re
 
+from .rules_indic import check_indic
+
 # weight >= 45 : strong red flag, enough for SCAM on its own
 # weight 20-40 : medium red flag
 # weight < 20  : weak red flag, adds up with others
@@ -346,6 +348,8 @@ RULES = [
     },
 ]
 
+_BY_NAME = {r["name"]: r for r in RULES}
+
 _COMPILED = [
     (rule, [re.compile(p, re.IGNORECASE) for p in rule["patterns"]]) for rule in RULES
 ]
@@ -381,4 +385,14 @@ def check_rules(text: str):
                     "match": m.group(0),
                 })
                 break
+
+    # Messages written in Indian scripts (Tamil, Hindi, Telugu ...)
+    found = {h["name"] for h in hits}
+    for name in check_indic(text):
+        if name in found or name not in _BY_NAME:
+            continue
+        rule = _BY_NAME[name]
+        hits.append({"name": name, "weight": rule["weight"], "headline": rule["headline"],
+                     "reason": rule["reason"], "match": "(Indian language)"})
+        found.add(name)
     return hits

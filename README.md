@@ -4,7 +4,7 @@
 
 # ScamShield
 
-**A voice-enabled scam detector built for elderly users in India.**
+**A voice-enabled scam detector built for elderly users in India, now in 10 Indian languages.**
 
 Paste or speak a suspicious SMS, WhatsApp message, email or call script, and ScamShield explains, in plain language and out loud, whether it is a scam and exactly what to do next.
 
@@ -12,6 +12,8 @@ Paste or speak a suspicious SMS, WhatsApp message, email or call script, and Sca
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Speech](https://img.shields.io/badge/Speech-faster--whisper-6E40C9)
+![Languages](https://img.shields.io/badge/Languages-10%20Indian-FF9933)
+![Version](https://img.shields.io/badge/Version-3.0-1D3FA6)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 </div>
@@ -23,7 +25,10 @@ Paste or speak a suspicious SMS, WhatsApp message, email or call script, and Sca
 - [The problem](#the-problem)
 - [The solution](#the-solution)
 - [Screenshots](#screenshots)
+- [What's new in v3](#whats-new-in-v3)
 - [Key features](#key-features)
+- [Languages](#languages)
+- [Customisation](#customisation)
 - [How it works](#how-it-works)
 - [Accuracy](#accuracy)
 - [Installation](#installation)
@@ -48,8 +53,8 @@ Most existing protection tools assume a tech-savvy user: small text, technical w
 
 ScamShield gives that person a second opinion in seconds:
 
-1. **Show the message:** paste it, or press **Speak** and read it aloud in English, Tamil or Hindi.
-2. **Get a clear verdict:** 🔴 **SCAM**, 🟡 **BE CAREFUL** or 🟢 **LOOKS SAFE**, spoken aloud.
+1. **Show the message:** paste it, or press **Speak** and read it aloud in any of 10 Indian languages.
+2. **Get a clear verdict:** 🔴 **SCAM**, 🟡 **BE CAREFUL** or 🟢 **LOOKS SAFE**, explained and spoken aloud in the user's own language.
 3. **Know what to do:** simple next steps, a one-tap button to ask a family member on WhatsApp, and the national cyber crime helpline **1930**.
 
 > *"Paati, be careful. This looks like a fake KYC update message. Banks never ask for this through an SMS link. Do not click the link. If you are unsure, call Yashwanth."*
@@ -61,8 +66,22 @@ ScamShield gives that person a second opinion in seconds:
 | Home | Scam detected |
 |:---:|:---:|
 | <img src="docs/screenshots/home.png" width="420"> | <img src="docs/screenshots/scam.png" width="420"> |
-| **Safe message** | **Personal setup (first launch)** |
-| <img src="docs/screenshots/safe.png" width="420"> | <img src="docs/screenshots/setup.png" width="420"> |
+| **Safe message (Peacock theme)** | **Be careful (Night theme)** |
+| <img src="docs/screenshots/safe.png" width="420"> | <img src="docs/screenshots/careful_night.png" width="420"> |
+| **10 languages and natural voices** | **6 colour themes and 4 text sizes** |
+| <img src="docs/screenshots/languages.png" width="420"> | <img src="docs/screenshots/themes.png" width="420"> |
+| **Welcome setup** | **History** |
+| <img src="docs/screenshots/welcome.png" width="420"> | <img src="docs/screenshots/history.png" width="420"> |
+
+---
+
+## What's new in v3
+
+- **10 Indian languages:** English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati and Punjabi. Every screen, verdict, reason and piece of advice is translated.
+- **Scam detection in native scripts:** messages written in தமிழ், हिन्दी, తెలుగు, മലയാളം, ಕನ್ನಡ, বাংলা, मराठी, ગુજરાતી and ਪੰਜਾਬੀ are checked directly. Spoken messages are also translated to English, so the full rule engine checks them too.
+- **Natural Indian voices:** answers are read aloud with neural voices in the chosen language (female or male, three speeds).
+- **A completely redesigned interface:** colourful gradient header, large rounded cards, a clear 1-2 flow, a colour-coded risk meter, numbered steps and custom-drawn icons.
+- **Much more customisation:** 6 themes, 4 text sizes, simple mode, up to 3 family contacts, voice and speed, warning sound, history control and trusted senders.
 
 ---
 
@@ -70,16 +89,55 @@ ScamShield gives that person a second opinion in seconds:
 
 | Feature | Description |
 |---|---|
-| **Elderly-friendly interface** | One large message box, big buttons, large and extra-large text sizes, high-contrast light and dark themes |
-| **Voice input** | Speak the message in English, Tamil or Hindi; speech is transcribed offline with faster-whisper |
-| **Voice output** | The verdict, reasons and advice are read aloud at a slow, clear pace |
+| **Elderly-friendly interface** | Colourful, calm design with large rounded buttons, four text sizes, six themes including High Contrast, and a simple mode |
+| **10 languages** | The whole app, every verdict and every explanation in English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati or Punjabi |
+| **Voice input** | Speak the message in any of the 10 languages; speech is transcribed offline with faster-whisper |
+| **Voice output** | The verdict, reasons and advice are read aloud with natural Indian neural voices, with a choice of female or male voice and three speeds |
 | **Explainable verdicts** | Every result shows *"Why I think so"* and *"What to do"* in plain language, never just a score |
 | **Personalisation** | Greets the user by name and suggests the family member they trust when unsure |
-| **Ask family** | Sends the suspicious message and the verdict to a family member on WhatsApp in one tap |
+| **Ask family** | Sends the suspicious message and the verdict to one of up to three family members on WhatsApp in one tap |
 | **Learns from corrections** | "It was a scam" / "It was safe" feedback retrains the model on that user's own examples |
 | **Report / 1930** | Opens the national cyber crime portal and shows the helpline number |
 | **History** | Keeps a list of previously checked messages |
+| **Warning sound** | An optional alert tone when a scam is detected |
 | **Cautious by design** | Built so that a scam is never quietly marked safe (see below) |
+
+---
+
+## Languages
+
+| Language | Interface | Typed messages (native script) | Voice input | Spoken answers |
+|---|:---:|:---:|:---:|:---:|
+| English | ✅ | ✅ (full engine) | ✅ | ✅ |
+| தமிழ் Tamil | ✅ | ✅ | ✅ | ✅ |
+| हिन्दी Hindi | ✅ | ✅ | ✅ | ✅ |
+| తెలుగు Telugu | ✅ | ✅ | ✅ | ✅ |
+| മലയാളം Malayalam | ✅ | ✅ | ✅ | ✅ |
+| ಕನ್ನಡ Kannada | ✅ | ✅ | ✅ | ✅ |
+| বাংলা Bengali | ✅ | ✅ | ✅ | ✅ |
+| मराठी Marathi | ✅ | ✅ | ✅ | ✅ |
+| ગુજરાતી Gujarati | ✅ | ✅ | ✅ | ✅ |
+| ਪੰਜਾਬੀ Punjabi | ✅ | ✅ | ✅ | ✅ |
+
+- **Typed messages** in Indian scripts are checked by native-language keyword rules (`engine/rules_indic.py`) for OTP requests, KYC updates, account-block threats, disconnection threats, prizes, police threats, fees, loans, jobs, money requests and more. Hinglish and Tanglish written in English letters go through the full English engine.
+- **Spoken messages** are transcribed in the speaker's language *and* translated to English, so both the native rules and the full English engine check them.
+- **Spoken answers** use Microsoft neural voices through `edge-tts`, which needs an internet connection. Each sentence is cached once spoken. Without internet, the app falls back to the offline Windows voice in English.
+- Translations live in `i18n/<code>.json`. Adding a language means adding one file; anything missing falls back to English.
+
+---
+
+## Customisation
+
+Everything is in **Settings**, which has four big tabs:
+
+| Tab | Options |
+|---|---|
+| **Me & family** | Your name (used in greetings and spoken answers) and up to 3 family members with WhatsApp numbers |
+| **Language & voice** | App language, female or male voice, slow, normal or fast speech, read answers aloud automatically, a *Test voice* button, and fast or more accurate speech recognition |
+| **Look** | 6 colour themes (Royal Blue, Temple Saffron, Peacock, Lotus, Night and High Contrast), 4 text sizes (Medium to Huge) with a live preview, and simple mode |
+| **Safety** | Warning sound for scams, keep or clear history, and trusted names and senders |
+
+The language can also be changed at any time with the language button in the header.
 
 ---
 
@@ -99,8 +157,8 @@ ScamShield combines three independent detectors and a cautious scoring layer:
             └──────────────┘
 ```
 
-**1. Rule engine** (`engine/rules.py`)
-More than 20 groups of red-flag patterns written from real Indian scam formats: requests for OTP, PIN, CVV or card numbers; "scan this QR / enter your PIN to receive money"; remote-access apps (AnyDesk, TeamViewer, APK files); digital-arrest and police threats; fees to release prizes, loans or parcels; fake jobs and investment schemes; family-emergency impersonation; KYC, PAN and Aadhaar updates; electricity and gas disconnection threats; and more. Patterns cover English, Hinglish and Tanglish. Safety advice such as *"Never share your OTP"* is recognised and not treated as a red flag.
+**1. Rule engine** (`engine/rules.py`, `engine/rules_indic.py`)
+More than 20 groups of red-flag patterns written from real Indian scam formats: requests for OTP, PIN, CVV or card numbers; "scan this QR / enter your PIN to receive money"; remote-access apps (AnyDesk, TeamViewer, APK files); digital-arrest and police threats; fees to release prizes, loans or parcels; fake jobs and investment schemes; family-emergency impersonation; KYC, PAN and Aadhaar updates; electricity and gas disconnection threats; and more. Patterns cover English, Hinglish and Tanglish, plus native-script keywords in 9 Indian languages. Safety advice such as *"Never share your OTP"* is recognised and not treated as a red flag.
 
 **2. Link checker** (`engine/urls.py`)
 Extracts every link and checks it against a list of official domains. It flags brand impersonation (`sbi-yono-kyc.xyz`), misspellings (`netflx`, `amaz0n`), fake government sites (real ones end in `.gov.in`), scam keywords in domains, URL shorteners, high-risk endings and raw IP addresses. Links to official sites lower the risk.
@@ -117,13 +175,13 @@ A TF-IDF (word and character n-grams) + Logistic Regression model trained on Ind
 
 ## Accuracy
 
-Measured on **275 hand-labelled messages** (`tests/*.csv`) covering banking, KYC, utility, courier, digital-arrest, job, investment, loan, prize and family-impersonation scams, alongside everyday personal, bank and service messages.
+Measured on **322 hand-labelled messages** (`tests/*.csv`) covering banking, KYC, utility, courier, digital-arrest, job, investment, loan, prize and family-impersonation scams, alongside everyday personal, bank and service messages. This includes 47 messages in 9 Indian scripts.
 
 | Metric | Result |
 |---|---|
-| Scams correctly flagged as **SCAM** | **155 / 155** |
+| Scams correctly flagged as **SCAM** | **184 / 184** |
 | Scams wrongly marked safe | **0** |
-| Normal messages correctly marked safe | **119 / 120** |
+| Normal messages correctly marked safe | **137 / 138** |
 
 The test set reflects scam formats known at the time of writing. New scam styles appear constantly, which is why the app learns from user corrections.
 
@@ -156,7 +214,7 @@ pip install -r requirements.txt
 python train_model.py
 ```
 
-The first time **Speak** is used, the speech recognition model is downloaded automatically (an internet connection is needed once).
+The first time **Speak** is used, the speech recognition model is downloaded automatically (an internet connection is needed once). Spoken answers in Indian languages need internet; offline, answers are read in English.
 
 ---
 
@@ -169,7 +227,7 @@ Double-click **`Start ScamShield.bat`**, or run **`Create Desktop Shortcut.bat`*
 python scamshield_app.py
 ```
 
-On first launch, a short setup asks for the user's name, a trusted family member's name and WhatsApp number, the speaking language, text size and theme. All of these can be changed later in **Settings**.
+On first launch, a short welcome asks the user to pick a language from big tiles, then for their name and a trusted family member's WhatsApp number. Everything can be changed later in **Settings**.
 
 **Command-line version**
 
@@ -183,18 +241,24 @@ python cli.py
 
 ```
 SCAMSHIELD/
-├── scamshield_app.py            # Desktop app (CustomTkinter)
+├── scamshield_app.py            # Desktop app (CustomTkinter, v3 design)
 ├── cli.py                       # Command-line version
 ├── train_model.py               # Trains the AI classifier
 ├── Start ScamShield.bat         # Double-click launcher
 ├── Create Desktop Shortcut.bat  # Adds a desktop icon
 ├── engine/
 │   ├── rules.py                 # Red-flag rule engine
+│   ├── rules_indic.py           # Native-script rules for 9 Indian languages
 │   ├── urls.py                  # Link and domain checker
 │   ├── classifier.py            # Loads the trained model
 │   └── scorer.py                # Cautious scoring and spoken replies
 ├── voice/
-│   └── speech.py                # Microphone, speech-to-text, text-to-speech
+│   └── speech.py                # Microphone, speech-to-text, neural voices
+├── ui/
+│   ├── theme.py                 # 6 colour themes, text sizes, fonts
+│   ├── icons.py                 # Icons drawn in code (no image files)
+│   └── i18n.py                  # Loads translations
+├── i18n/                        # en, ta, hi, te, ml, kn, bn, mr, gu, pa (.json)
 ├── data/
 │   ├── india_messages.csv       # Indian scam and safe examples
 │   ├── SMSSpamCollection        # UCI SMS Spam Collection
@@ -213,23 +277,25 @@ SCAMSHIELD/
 | Area | Technology |
 |---|---|
 | Language | Python 3 |
-| Interface | CustomTkinter |
+| Localisation | JSON translation files for 10 languages |
+| Interface | CustomTkinter, Pillow (custom-drawn icons and gradients) |
 | Machine learning | scikit-learn, pandas, NumPy, joblib |
 | Link analysis | tldextract, RapidFuzz |
 | Speech-to-text | faster-whisper, sounddevice |
-| Text-to-speech | pyttsx3 |
+| Text-to-speech | edge-tts neural voices + pygame (online), pyttsx3 (offline fallback) |
 
 ---
 
 ## Privacy
 
-ScamShield runs **entirely on the user's computer**. Messages, settings, history and feedback are stored locally in `user_data/` and are never uploaded. The only network use is the one-time download of the speech model, and opening WhatsApp or the cyber crime portal when the user taps those buttons.
+ScamShield runs **entirely on the user's computer**. Messages, settings, history and feedback are stored locally in `user_data/` and are never uploaded. Message checking never uses the internet. Network use is limited to the one-time download of the speech model, generating spoken answers in Indian languages (only the app's answer text is sent to the voice service, never the user's message), and opening WhatsApp or the cyber crime portal when the user taps those buttons.
 
 ## Limitations
 
 - Detection is based on patterns, link analysis and a statistical model. It cannot verify who actually sent a message.
 - Very new or unusual scam formats may only receive a **BE CAREFUL** warning until the user corrects it.
-- Tamil and Hindi speech is translated to English before checking; typed messages work best in English or Hinglish/Tanglish.
+- Native-script detection uses keyword rules and has been tested on a limited set of messages. Feedback from native speakers is very welcome. Speaking the message gives the strongest check, because it is also translated to English.
+- Indian-language voices need an internet connection.
 - Currently packaged for Windows.
 
 ## Roadmap
@@ -238,7 +304,7 @@ ScamShield runs **entirely on the user's computer**. Messages, settings, history
 - [x] Elderly-friendly desktop app with voice input and output
 - [x] Personal setup, family WhatsApp button, learning from corrections
 - [ ] Screenshot input (OCR) for image-based messages
-- [ ] Replies spoken in Tamil and Hindi
+- [x] 10 Indian languages, natural voices, redesigned interface and themes (v3)
 - [ ] Android app
 - [ ] Standalone Windows installer (.exe)
 

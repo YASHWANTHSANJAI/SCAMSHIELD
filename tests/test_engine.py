@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from engine import analyse  # noqa: E402
 
-TEST_FILES = ["eval_messages.csv", "fresh_messages.csv", "blind_messages.csv", "blind2_messages.csv"]
+TEST_FILES = ["eval_messages.csv", "fresh_messages.csv", "blind_messages.csv", "blind2_messages.csv", "indic_messages.csv"]
 
 total_scam = caught = warned = missed = 0
 total_safe = ok_safe = 0
