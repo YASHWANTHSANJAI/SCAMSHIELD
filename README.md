@@ -13,7 +13,7 @@ Paste or speak a suspicious SMS, WhatsApp message, email or call script, and Sca
 ![scikit-learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
 ![Speech](https://img.shields.io/badge/Speech-faster--whisper-6E40C9)
 ![Languages](https://img.shields.io/badge/Languages-10%20Indian-FF9933)
-![Version](https://img.shields.io/badge/Version-3.0-1D3FA6)
+![Version](https://img.shields.io/badge/Version-3.2-ff4d5e)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
 </div>
@@ -66,14 +66,28 @@ ScamShield gives that person a second opinion in seconds:
 | Home | Scam detected |
 |:---:|:---:|
 | <img src="docs/screenshots/home.png" width="420"> | <img src="docs/screenshots/scam.png" width="420"> |
-| **Safe message (Peacock theme)** | **Be careful (Night theme)** |
-| <img src="docs/screenshots/safe.png" width="420"> | <img src="docs/screenshots/careful_night.png" width="420"> |
-| **10 languages and natural voices** | **6 colour themes and 4 text sizes** |
+| **Safe message (Nano Arc, aurora banner)** | **Be careful (Bleeding Edge, grid banner)** |
+| <img src="docs/screenshots/safe.png" width="420"> | <img src="docs/screenshots/careful.png" width="420"> |
+| **10 languages and natural voices** | **8 nanotech themes, accent colours, fonts and 4 text sizes** |
 | <img src="docs/screenshots/languages.png" width="420"> | <img src="docs/screenshots/themes.png" width="420"> |
 | **Welcome setup** | **History** |
 | <img src="docs/screenshots/welcome.png" width="420"> | <img src="docs/screenshots/history.png" width="420"> |
 
 ---
+
+## What's new in v3.1: the nanotech theme
+
+ScamShield now wears the same fluid nanotech theme as Yashwanth's other projects (SeniorConnect, BookCycle), with the same level of customisation:
+
+- **7 suit themes + High Contrast:** Mark 85, Nano Arc, Bleeding Edge, Rescue, Vibranium, Stealth, Liquid Silver (light) and the High Contrast theme for low vision.
+- **Any accent colour:** pick a quick colour or the **+** button to choose your own.
+- **Animated top banner:** drifting nanoparticles that link up and follow the mouse, a flowing aurora, a blueprint grid or a plain look, with a spark that runs along the bottom edge and a turning ring around the logo.
+- **4 display fonts** (Rajdhani, Orbitron, Exo 2, Space Grotesk, bundled offline) or the original easy-to-read font. Indian languages always use the easy-to-read font so every letter displays correctly.
+- **Corner shape** (Round, Balanced, Sharp) and **animation speed** (Full, Calm, Off).
+- **Settings slide in inside the window** (no extra window) and every choice changes the home screen instantly. A colour change spreads across the screen in a circular wave.
+- **Full-page nanotech background:** the animated particles, aurora or grid now fill the whole window behind the content, not just the banner.
+- Verdict colours stay red, amber and green in every theme, so a scam is always easy to recognise.
+- Old v3.0 theme choices are carried over automatically.
 
 ## What's new in v3
 
@@ -81,7 +95,7 @@ ScamShield gives that person a second opinion in seconds:
 - **Scam detection in native scripts:** messages written in தமிழ், हिन्दी, తెలుగు, മലയാളം, ಕನ್ನಡ, বাংলা, मराठी, ગુજરાતી and ਪੰਜਾਬੀ are checked directly. Spoken messages are also translated to English, so the full rule engine checks them too.
 - **Natural Indian voices:** answers are read aloud with neural voices in the chosen language (female or male, three speeds).
 - **A completely redesigned interface:** colourful gradient header, large rounded cards, a clear 1-2 flow, a colour-coded risk meter, numbered steps and custom-drawn icons.
-- **Much more customisation:** 6 themes, 4 text sizes, simple mode, up to 3 family contacts, voice and speed, warning sound, history control and trusted senders.
+- **Much more customisation:** 8 themes, 4 text sizes, simple mode, up to 3 family contacts, voice and speed, warning sound, history control and trusted senders.
 
 ---
 
@@ -89,7 +103,7 @@ ScamShield gives that person a second opinion in seconds:
 
 | Feature | Description |
 |---|---|
-| **Elderly-friendly interface** | Colourful, calm design with large rounded buttons, four text sizes, six themes including High Contrast, and a simple mode |
+| **Elderly-friendly interface** | Colourful, calm design with large rounded buttons, four text sizes, eight themes including High Contrast, and a simple mode |
 | **10 languages** | The whole app, every verdict and every explanation in English, Tamil, Hindi, Telugu, Malayalam, Kannada, Bengali, Marathi, Gujarati or Punjabi |
 | **Voice input** | Speak the message in any of the 10 languages; speech is transcribed offline with faster-whisper |
 | **Voice output** | The verdict, reasons and advice are read aloud with natural Indian neural voices, with a choice of female or male voice and three speeds |
@@ -128,13 +142,16 @@ ScamShield gives that person a second opinion in seconds:
 
 ## Customisation
 
-Everything is in **Settings**, which has four big tabs:
+Everything is in **Settings**. It slides in as a panel on the right of the main window (no new window opens), and every choice is applied to the home screen instantly, so you can watch the look change as you pick. It has four big tabs:
+
+![Settings panel](docs/screenshots/settings.png)
+
 
 | Tab | Options |
 |---|---|
 | **Me & family** | Your name (used in greetings and spoken answers) and up to 3 family members with WhatsApp numbers |
 | **Language & voice** | App language, female or male voice, slow, normal or fast speech, read answers aloud automatically, a *Test voice* button, and fast or more accurate speech recognition |
-| **Look** | 6 colour themes (Royal Blue, Temple Saffron, Peacock, Lotus, Night and High Contrast), 4 text sizes (Medium to Huge) with a live preview, and simple mode |
+| **Look** | 8 nanotech themes (Mark 85, Nano Arc, Bleeding Edge, Rescue, Vibranium, Stealth, Liquid Silver and High Contrast), any accent colour, 5 fonts, corner shape, animation speed, banner background (particles, aurora, grid or plain), 4 text sizes (Medium to Huge) with a live preview, and simple mode |
 | **Safety** | Warning sound for scams, keep or clear history, and trusted names and senders |
 
 The language can also be changed at any time with the language button in the header.
@@ -255,7 +272,7 @@ SCAMSHIELD/
 ├── voice/
 │   └── speech.py                # Microphone, speech-to-text, neural voices
 ├── ui/
-│   ├── theme.py                 # 6 colour themes, text sizes, fonts
+│   ├── theme.py                 # Nanotech suit themes, accents, fonts, shapes
 │   ├── icons.py                 # Icons drawn in code (no image files)
 │   └── i18n.py                  # Loads translations
 ├── i18n/                        # en, ta, hi, te, ml, kn, bn, mr, gu, pa (.json)
@@ -264,7 +281,7 @@ SCAMSHIELD/
 │   ├── SMSSpamCollection        # UCI SMS Spam Collection
 │   └── trusted_domains.json     # Official domains, brands, risky endings
 ├── tests/                       # Labelled test messages and accuracy test
-├── assets/                      # App icon
+├── assets/                      # App icon and bundled display fonts
 ├── docs/screenshots/            # README images
 ├── model/                       # Trained model (created locally, not committed)
 └── user_data/                   # Settings, history, feedback (local only, not committed)
@@ -305,6 +322,7 @@ ScamShield runs **entirely on the user's computer**. Messages, settings, history
 - [x] Personal setup, family WhatsApp button, learning from corrections
 - [ ] Screenshot input (OCR) for image-based messages
 - [x] 10 Indian languages, natural voices, redesigned interface and themes (v3)
+- [x] Nanotech theme with accent colours, fonts, shapes and animated banner (v3.1)
 - [ ] Android app
 - [ ] Standalone Windows installer (.exe)
 

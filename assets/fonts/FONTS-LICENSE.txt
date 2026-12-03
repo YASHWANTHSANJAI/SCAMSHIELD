@@ -1,0 +1,3 @@
+Rajdhani, Orbitron, Exo 2 and Space Grotesk are free fonts released under the
+SIL Open Font License 1.1 (https://openfontlicense.org). They are bundled here
+(Latin subset, Regular and Bold) so the optional "Font" setting works offline.
